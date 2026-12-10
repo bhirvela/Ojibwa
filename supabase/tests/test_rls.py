@@ -186,6 +186,40 @@ def main():
                        f"public.default_points('{LIVE}','Team','{BBALL}');")
         check("point rules: Tug of War 20, other Team events 15", out == "20|15", out)
 
+        # staff management
+        ok, out = psql("select public.add_staff('rando@x','New Counselor','scorer');",
+                       role="authenticated", sub=S1)
+        check("scorer cannot add staff", not ok, out)
+        ok, out = psql("select public.add_staff('nobody@x','Ghost','scorer');",
+                       role="authenticated", sub=ADMIN)
+        check("adding staff needs an existing login", not ok and "No login exists" in out, out)
+        ok, out = psql("select public.add_staff('RANDO@x','New Counselor','scorer');",
+                       role="authenticated", sub=ADMIN)
+        check("admin adds staff by email (case-insensitive)", ok and out == RANDO, out)
+        ok, out = psql("select email from public.list_staff() where display_name='New Counselor';",
+                       role="authenticated", sub=ADMIN)
+        check("admin sees staff emails", ok and out == "rando@x", out)
+        ok, out = psql("select count(*) from public.list_staff();", role="authenticated", sub=S1)
+        check("scorer cannot see staff emails", not ok, out)
+        ok, out = psql(f"update public.staff set role='scorer' where user_id='{ADMIN}';",
+                       role="authenticated", sub=ADMIN)
+        check("can't demote the last admin", not ok and "at least one active admin" in out, out)
+
+        # copy a session to start the next one
+        ok, out = psql(f"select public.copy_session('{LIVE}','The Week 2028');", role="authenticated", sub=S1)
+        check("scorer cannot copy a session", not ok, out)
+        ok, new = psql(f"select public.copy_session('{LIVE}','The Week 2028','2028-07-24','2028-07-31');",
+                       role="authenticated", sub=ADMIN)
+        check("admin copies a session", ok, new)
+        ok, out = psql(f"select (select count(*) from public.teams where session_id='{new}'),"
+                       f"(select count(*) from public.event_types where session_id='{new}'),"
+                       f"(select status from public.sessions where id='{new}'),"
+                       f"(select count(*) from public.rounds where session_id='{new}'),"
+                       f"public.default_points('{new}','Team',(select id from public.event_types "
+                       f"where session_id='{new}' and name='Tug of War'));")
+        check("copy has teams, events, rules (Tug of War 20), no results, starts in setup",
+              out == "4|3|setup|0|20", out)
+
         # session goes final -> scorers locked out
         psql(f"update public.sessions set status='final' where id='{LIVE}';")
         ok, out = psql(save(rnd=9), role="authenticated", sub=S1)

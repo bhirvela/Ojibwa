@@ -47,6 +47,16 @@ This means only accounts you create can sign in.
 
    It should report 1 row inserted. Counselor accounts get added later from the app's Admin screen.
 
+## 4b. Database updates
+
+When Claude adds a file under `supabase/migrations/`, run it the same way: **SQL Editor -> New query ->
+paste -> Run**. Each one says at the top what it does and is safe to run twice. A brand-new project only
+needs `supabase/schema.sql`, which already includes every migration.
+
+| File | What it does |
+|------|--------------|
+| `002_permissions_and_admin.sql` | Lets the website read public standings (newer Supabase projects block this by default) and adds the staff and copy-session tools the Admin screen uses |
+
 ## 5. GitHub (already decided: public repo + GitHub Pages)
 
 1. github.com/bhirvela/Ojibwa → **Settings → General → Danger Zone → Change visibility → Public**.
