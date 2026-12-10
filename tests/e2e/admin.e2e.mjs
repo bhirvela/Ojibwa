@@ -66,8 +66,8 @@ try {
     await page.getByRole('heading', { name: 'Teams (10)' }).waitFor();
     await page.getByLabel('Team name').fill('Wisconsin');
     await page.getByLabel('Short name').fill('UW');
-    await page.getByLabel('Badge color').fill('#C5050C');
-    await page.getByLabel('Text color').fill('#FFFFFF');
+    await page.getByLabel('Badge color').fill('#c5050c');
+    await page.getByLabel('Text color').fill('#ffffff');
     await page.locator('form.panel .plank', { hasText: 'Wisconsin' }).waitFor();
     await page.getByRole('button', { name: 'Add team' }).click();
     await page.getByRole('heading', { name: 'Teams (11)' }).waitFor();
