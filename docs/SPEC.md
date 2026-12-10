@@ -127,7 +127,7 @@ result and its points in one step, so a half-saved entry can't happen.
 | # | Deliverable | Check before moving on |
 |---|-------------|------------------------|
 | M1 | Supabase project + schema + first admin; repo public; Pages on | Security tests pass locally; you can sign in to the Supabase dashboard |
-| M2 | Admin session setup + staff management | You set up a test session with teams and events on your phone |
+| M2 ✅ | Admin session setup + staff management | You set up a test session with teams and events on your phone |
 | M3 | Staff scoring screens | Two people log a test round at the same time; both entries land |
 | M4 | Public views + TV mode | A parent-style phone with no login sees live standings |
 | M5 | Export, polish, dry run | Replay a day of 2026 results; totals match the archive |
