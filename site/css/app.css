@@ -1,0 +1,108 @@
+/* Camp Ojibwa Leaderboard — shared styles (dark, matching the 2026 board) */
+:root{
+  --bg:#0E1116; --panel:#171B23; --panel-2:#1F2530; --line:#2A303C;
+  --amber:#FFB627; --amber-dim:#8A6A1F; --text:#EDEFF3; --text-dim:#8E96A6;
+  --red:#E14B4B; --green:#3FBF7F; --blue:#3E8EED; --purple:#B983FF;
+  --radius:8px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--amber)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px 60px}
+.hidden{display:none!important}
+
+/* header */
+.site-header{display:flex;align-items:center;gap:14px;padding:18px 0 14px;border-bottom:1px solid var(--line)}
+.site-header .logo{height:64px;width:auto;flex:none}
+.site-header .titles{min-width:0}
+.eyebrow{font:400 11px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim)}
+h1{font:700 26px 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:2px 0 0}
+h2{font:500 14px 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--text-dim);
+  margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+h2::after{content:'';flex:1;height:1px;background:var(--line)}
+.sub{color:var(--text-dim);font-size:13px}
+@media (min-width:640px){.site-header .logo{height:96px} h1{font-size:32px}}
+
+/* panels, forms */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.panel + .panel{margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.field label,.label{display:block;font:400 10.5px 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin-bottom:5px}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=date],select,textarea{
+  width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:10px 11px;font-size:16px;min-height:44px}
+input[type=color]{width:48px;height:44px;padding:2px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--amber)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.end{justify-content:flex-end}
+.hint{color:var(--text-dim);font-size:12.5px;margin-top:6px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:6px;
+  border:1px solid transparent;background:var(--amber);color:#1A1400;font:700 12px 'Space Mono',monospace;
+  letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.secondary{background:transparent;border-color:var(--line);color:var(--text)}
+.btn.danger{background:transparent;border-color:#6A2C2C;color:#F08A8A}
+.btn.small{min-height:36px;padding:0 12px;font-size:11px}
+.icon-btn{min-width:40px;min-height:40px;border-radius:6px;border:1px solid var(--line);background:var(--panel-2);cursor:pointer}
+
+/* status messages */
+.notice{border-radius:6px;padding:10px 12px;font-size:13.5px;margin:12px 0}
+.notice.err{background:rgba(225,75,75,.12);border:1px solid rgba(225,75,75,.35);color:#F7A1A1}
+.notice.ok{background:rgba(63,191,127,.12);border:1px solid rgba(63,191,127,.35);color:#8FE6B6}
+.notice.info{background:var(--panel-2);border:1px solid var(--line);color:var(--text-dim)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;max-width:min(92vw,520px)}
+
+/* tabs */
+.tabs{display:flex;gap:2px;overflow-x:auto;margin:16px 0 0;scrollbar-width:none}
+.tab{flex:1 0 auto;min-height:44px;padding:0 14px;background:var(--panel);border:1px solid var(--line);color:var(--text-dim);
+  font:400 11px 'Space Mono',monospace;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.tab:first-child{border-radius:6px 0 0 6px}.tab:last-child{border-radius:0 6px 6px 0}
+.tab[aria-selected=true]{background:var(--panel-2);color:var(--amber);border-color:var(--amber-dim)}
+
+a.tab{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+nav.tabs{margin-bottom:4px;flex-wrap:wrap;gap:4px}
+nav.tabs .tab{flex:1 1 auto;border-radius:6px}
+a.item:hover{background:var(--panel-2)}
+.chip.archived{opacity:.7}
+
+/* lists */
+.list{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .grow{flex:1;min-width:0}
+.item .meta{color:var(--text-dim);font-size:12.5px}
+.empty{color:var(--text-dim);text-align:center;padding:22px 10px;font-size:13.5px}
+.chip{display:inline-block;font:700 10px 'Space Mono',monospace;letter-spacing:.05em;text-transform:uppercase;
+  padding:2px 7px;border-radius:4px;background:var(--panel-2);color:var(--text-dim);border:1px solid var(--line)}
+.chip.live{background:rgba(63,191,127,.16);color:var(--green);border-color:rgba(63,191,127,.4)}
+.chip.setup{background:rgba(62,142,237,.16);color:var(--blue);border-color:rgba(62,142,237,.4)}
+.chip.final{background:rgba(255,182,39,.16);color:var(--amber);border-color:var(--amber-dim)}
+.chip.public{background:rgba(185,131,255,.16);color:var(--purple);border-color:rgba(185,131,255,.4)}
+
+/* team badge — the 2026 wood plank */
+.plank{display:inline-block;font:700 19px 'Caveat',cursive;padding:2px 16px;letter-spacing:.01em;
+  background-image:repeating-linear-gradient(3deg,rgba(0,0,0,.13) 0,rgba(0,0,0,.13) 1px,transparent 1px,transparent 5px),
+                   linear-gradient(180deg,rgba(255,255,255,.10),rgba(0,0,0,.16));
+  clip-path:polygon(2% 0,98% 0,100% 10%,95% 18%,100% 28%,96% 40%,100% 52%,94% 62%,100% 74%,97% 86%,100% 96%,96% 100%,
+                    4% 100%,0 90%,5% 80%,0 68%,4% 58%,0 46%,6% 36%,0 24%,3% 12%,0 2%);
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));white-space:nowrap}
+.plank.big{font-size:clamp(21px,6.4vw,30px);padding:4px 18px;display:block;text-align:center;
+  overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sweeps{display:inline-flex;margin-left:6px;vertical-align:middle}
+.sweep{width:.62em;height:.62em;margin-left:-2px;background:url(../assets/sweep-icon.svg) center/contain no-repeat;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+
+/* standings */
+.standings .item{padding:12px 14px}
+.rank{font:400 15px 'Space Mono',monospace;color:var(--text-dim);width:26px;text-align:center;flex:none}
+.item.first{background:rgba(255,182,39,.06)}
+.item.first .rank{color:var(--amber)}
+.points{font:600 24px 'Oswald',sans-serif;text-align:right;min-width:58px}
+.points small{display:block;font:400 9px 'Space Mono',monospace;color:var(--text-dim);letter-spacing:.08em;text-transform:uppercase}
+.updated{font:400 11px 'Space Mono',monospace;color:var(--text-dim);text-align:right;margin-top:8px}

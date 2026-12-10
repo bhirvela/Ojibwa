@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Camp Ojibwa Leaderboard</title>
+<meta name="description" content="Live team standings for Camp Ojibwa.">
+<link rel="icon" href="assets/sweep-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <img class="logo" src="assets/camp-logo.webp" alt="Camp Ojibwa, est. 1928" width="565" height="363">
+    <div class="titles">
+      <div class="eyebrow">Camp Ojibwa · Live Standings</div>
+      <h1 id="session-name">Team Leaderboard</h1>
+      <div class="sub" id="session-dates"></div>
+    </div>
+  </header>
+  <main id="board" aria-live="polite"><div class="empty">Loading standings…</div></main>
+  <p class="sub" style="text-align:center;margin-top:32px"><a href="admin.html" style="color:var(--text-dim)">Staff sign in</a></p>
+</div>
+<script src="vendor/supabase-js-2.49.4/supabase.js"></script>
+<script type="module" src="js/public.js"></script>
+</body>
+</html>

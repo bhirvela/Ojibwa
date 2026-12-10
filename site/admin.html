@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Staff · Camp Ojibwa Leaderboard</title>
+<link rel="icon" href="assets/sweep-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <img class="logo" src="assets/camp-logo.webp" alt="Camp Ojibwa, est. 1928" width="565" height="363">
+    <div class="titles">
+      <div class="eyebrow">Camp Ojibwa · Staff</div>
+      <h1>Leaderboard Admin</h1>
+      <div class="sub" id="whoami"></div>
+    </div>
+  </header>
+  <nav class="tabs hidden" id="nav" aria-label="Admin sections">
+    <a class="tab" href="#/" data-nav="sessions">Sessions</a>
+    <a class="tab" href="#/staff" data-nav="staff">Staff</a>
+    <a class="tab" href="./" target="_blank" rel="noopener">Public board ↗</a>
+    <button class="tab" id="signout" type="button">Sign out</button>
+  </nav>
+  <main id="app" aria-live="polite"><div class="empty">Loading…</div></main>
+</div>
+<script src="vendor/supabase-js-2.49.4/supabase.js"></script>
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>
